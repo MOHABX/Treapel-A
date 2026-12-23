@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treapel A | Padel Academy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+
+        :root {
+            --lime: #a7cc39;
+            --lime-dark: #86a52a;
+            --ink: #1d2025;
+            --muted: #687068;
+            --cream: #f7f8ef;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", sans-serif;
+            color: var(--ink);
+            background: var(--cream);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        header {
+            height: 84px;
+            background: rgba(255, 255, 255, .96);
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 20;
+            border-bottom: 1px solid rgba(29, 32, 37, .05);
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 900;
+            line-height: .9;
+        }
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            border: 5px solid var(--ink);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .logo-mark::before,
+        .logo-mark::after {
+            content: "";
+            position: absolute;
+            background: var(--ink);
+            border-radius: 10px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .logo-mark::before {
+            width: 14px;
+            height: 4px;
+        }
+
+        .logo-mark::after {
+            width: 4px;
+            height: 14px;
+        }
+
+        .logo span {
+            color: var(--lime-dark);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            font-weight: 600;
+            color: #666d63;
+            transition: .2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--lime-dark);
+        }
+
+        .hero {
+            min-height: 610px;
+            background: linear-gradient(90deg, rgba(20, 28, 55, .94) 0%, rgba(20, 28, 55, .82) 48%, rgba(20, 28, 55, .08) 100%), url('../media/padel-zone.jpg') center 48%/cover no-repeat;
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            min-height: 610px;
+            display: grid;
+            grid-template-columns: 48% 52%;
+            align-items: center;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+            padding: 55px 0;
+        }
+
+        .eyebrow {
+            color: var(--lime-dark);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            margin: 12px 0 8px;
+            font-family: "Montserrat", sans-serif;
+            font-size: clamp(48px, 6vw, 82px);
+            line-height: .95;
+            letter-spacing: -4px;
+            max-width: 620px;
+        }
+
+        .hero h1 {
+            color: white;
+        }
+
+        .hero h1 em {
+            color: var(--lime);
+            font-style: italic;
+            display: block;
+        }
+
+        .hero-copy>p {
+            max-width: 480px;
+            color: rgba(255, 255, 255, .78);
+            line-height: 1.7;
+            margin: 20px 0 28px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 999px;
+            padding: 14px 24px;
+            font-weight: 800;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            cursor: pointer;
+            transition: .25s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--lime);
+            color: white;
+            box-shadow: 0 12px 24px rgba(134, 165, 42, .22);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--lime-dark);
+            border: 2px solid var(--lime);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-art {
+            height: 610px;
+            position: relative;
+        }
+
+        .hero-art::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            right: 5%;
+            top: 100px;
+            border-radius: 50%;
+            background: rgba(167, 204, 57, .17);
+        }
+
+        .hero-photo {
+            display: none;
+        }
+
+        .padel-ball {
+            position: absolute;
+            right: 430px;
+            bottom: 90px;
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: var(--lime);
+            box-shadow: inset -10px -12px 18px rgba(0, 0, 0, .08);
+            z-index: 3;
+        }
+
+        .stats {
+            display: flex;
+            gap: 60px;
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            z-index: 5;
+            background: white;
+            padding: 18px 28px;
+            border-radius: 12px;
+            box-shadow: 0 18px 40px rgba(39, 48, 31, .12);
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat strong {
+            font-family: "Montserrat";
+            font-size: 20px;
+        }
+
+        .stat small {
+            display: block;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .about {
+            padding: 110px 0 80px;
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .section-title {
+            font-family: "Montserrat";
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1;
+            letter-spacing: -2px;
+            margin: 12px 0 22px;
+        }
+
+        .about p {
+            color: var(--muted);
+            line-height: 1.8;
+            max-width: 540px;
+            margin: 0 0 26px;
+        }
+
+        .about-image {
+            height: 420px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 24px 24px 0 #edf3df;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery {
+            padding: 85px 0;
+        }
+
+        .gallery-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 28px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr .7fr;
+            grid-auto-rows: 220px;
+            gap: 16px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            transition: .35s;
+        }
+
+        .gallery-grid img:first-child {
+            grid-row: span 2;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(.985);
+            filter: brightness(.82);
+        }
+
+        .coaches {
+            background: #20251d;
+            color: white;
+            padding: 90px 0;
+        }
+
+        .coaches .section-title {
+            margin-bottom: 36px;
+        }
+
+        .coach-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .coach-card {
+            background: #30372b;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .coach-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: grayscale(.15);
+        }
+
+        .coach-info {
+            padding: 18px;
+        }
+
+        .coach-info h3 {
+            margin: 0 0 4px;
+            font-family: "Montserrat";
+        }
+
+        .coach-info p {
+            margin: 0;
+            color: #b9c0b2;
+        }
+
+        footer {
+            background: #151a22;
+            color: white;
+            padding: 54px 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .footer-brand {
+            font-family: "Montserrat", sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .footer-brand span {
+            color: var(--lime);
+        }
+
+        .footer-copy,
+        .footer-contact p {
+            color: #b9c0c8;
+            line-height: 1.7;
+        }
+
+        .footer-title {
+            margin: 0 0 14px;
+            font-family: "Montserrat", sans-serif;
+            font-size: 17px;
+        }
+
+        .footer-links {
+            display: grid;
+            gap: 10px;
+            color: #b9c0c8;
+        }
+
+        .footer-links a:hover {
+            color: var(--lime);
+        }
+
+        .footer-contact-links {
+            display: grid;
+            gap: 10px;
+            color: #b9c0c8;
+        }
+
+        .footer-contact-links a:hover {
+            color: var(--lime);
+        }
+
+        .developer-contact {
+            margin-top: 34px;
+            padding: 24px 28px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .04);
+        }
+
+        .developer-contact p {
+            color: #b9c0c8;
+            margin: 8px 0 18px;
+        }
+
+        .developer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .developer-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 42px;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 999px;
+            color: white;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .developer-links a:hover {
+            border-color: var(--lime);
+            color: var(--lime);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, .12);
+            margin-top: 36px;
+            padding-top: 18px;
+            color: #9da4ad;
+            font-size: 13px;
+        }
+
+        @media (max-width:900px) {
+            nav ul {
+                gap: 18px;
+            }
+
+            nav li:nth-child(2),
+            nav li:nth-child(3) {
+                display: none;
+            }
+
+            .hero-inner {
+                grid-template-columns: 55% 45%;
+            }
+
+            .hero-photo {
+                width: 420px;
+                right: -100px;
+            }
+
+            .stats {
+                display: none;
+            }
+
+            .about-grid {
+                gap: 35px;
+            }
+
+            .coach-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width:620px) {
+            .container {
+                width: min(100% - 32px, 1180px);
+            }
+
+            header {
+                height: 70px;
+            }
+
+            nav li {
+                display: none;
+            }
+
+            nav li:last-child {
+                display: block;
+            }
+
+            .hero {
+                background: linear-gradient(90deg, rgba(20, 28, 55, .96) 0%, rgba(20, 28, 55, .72) 100%), url('../media/padel-zone.jpg') 68% center/cover no-repeat;
+            }
+
+            .hero-inner {
+                display: block;
+                min-height: 670px;
+            }
+
+            .hero-copy {
+                padding: 48px 0 20px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+                letter-spacing: -3px;
+            }
+
+            .hero-art {
+                height: 350px;
+            }
+
+            .hero-art::before {
+                width: 280px;
+                height: 280px;
+                right: -20px;
+                top: 20px;
+            }
+
+            .hero-photo {
+                width: 360px;
+                height: 390px;
+                right: -70px;
+                bottom: -100px;
+            }
+
+            .padel-ball {
+                right: 250px;
+                bottom: 20px;
+                width: 55px;
+                height: 55px;
+            }
+
+            .about {
+                padding: 70px 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .gallery {
+                padding: 65px 0;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-auto-rows: 180px;
+            }
+
+            .gallery-grid img:first-child {
+                grid-column: span 2;
+                grid-row: auto;
+            }
+
+            .coach-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .coach-card img {
+                height: 220px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a class="logo" href="#"><span class="logo-mark"></span>
+                <div>Treapel<br><span>A</span></div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a class="active" href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#coaches">Coaches</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <span class="eyebrow">Padel Academy</span>
+                    <h1>Learn How to <em>Play Padel</em></h1>
+                    <p>Develop your technique, build confidence, and enjoy every match with professional coaching for
+                        every level.</p>
+                    <div class="actions"><a class="btn btn-primary" href="#coaches">Meet our coaches</a><a
+                            class="btn btn-outline" href="#contact">Contact us</a></div>
+                </div>
+                <div class="hero-art">
+                    <div class="padel-ball"></div>
+                    <img class="hero-photo"
+                        src="https://images.unsplash.com/photo-1622163642998-1ea32b0bbc67?auto=format&fit=crop&w=900&q=85"
+                        alt="Padel player on court">
+                    <div class="stats">
+                        <div class="stat"><strong>24/7</strong><small>Train any time</small></div>
+                        <div class="stat"><strong>6</strong><small>Expert coaches</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="container about-grid">
+                <div><span class="eyebrow">About us</span>
+                    <h2 class="section-title">More Than a Game.</h2>
+                    <p>At Treapel A, we combine structured coaching with a welcoming community. From your first serve to
+                        competitive matches, our team helps you reach your next level.</p><a class="btn btn-primary"
+                        href="#coaches">Meet the team</a>
+                </div>
+                <div class="about-image"><img
+                        src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=900&q=85"
+                        alt="Padel court and players"></div>
+            </div>
+        </section>
+
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <div class="gallery-head">
+                    <div><span class="eyebrow">Our academy</span>
+                        <h2 class="section-title">Inside the Club</h2>
+                    </div>
+                </div>
+                <div class="gallery-grid">
+                    <img src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1000&q=85"
+                        alt="Padel court">
+                    <img src="https://images.unsplash.com/photo-1599474924187-334a4ae5bd3c?auto=format&fit=crop&w=700&q=85"
+                        alt="Player on court">
+                    <img src="https://images.unsplash.com/photo-1542144582-1ba00456b5e3?auto=format&fit=crop&w=700&q=85"
+                        alt="Sports training">
+                    <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=700&q=85"
+                        alt="Coach training">
+                    <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=700&q=85"
+                        alt="Team game">
+                </div>
+            </div>
+        </section>
+
+        <section class="coaches" id="coaches">
+            <div class="container"><span class="eyebrow">Professional team</span>
+                <h2 class="section-title">Meet our Coaches</h2>
+                <div class="coach-grid">
+                    <article class="coach-card"><img
+                            src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=600&q=85"
+                            alt="Coach Omar">
+                        <div class="coach-info">
+                            <h3>Omar Hassan</h3>
+                            <p>Head coach</p>
+                        </div>
+                    </article>
+                    <article class="coach-card"><img
+                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85"
+                            alt="Coach Karim">
+                        <div class="coach-info">
+                            <h3>Karim Adel</h3>
+                            <p>Performance coach</p>
+                        </div>
+                    </article>
+                    <article class="coach-card"><img
+                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=85"
+                            alt="Coach Lina">
+                        <div class="coach-info">
+                            <h3>Lina Samir</h3>
+                            <p>Junior coach</p>
+                        </div>
+                    </article>
+                    <article class="coach-card"><img
+                            src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=85"
+                            alt="Coach Salma">
+                        <div class="coach-info">
+                            <h3>Salma Nour</h3>
+                            <p>Technique coach</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a class="footer-brand" href="#home">Treapel <span>A</span></a>
+                    <p class="footer-copy">Train, play, and grow your game with the Treapel A padel community.</p>
+                </div>
+                <div>
+                    <h2 class="footer-title">Quick links</h2>
+                    <div class="footer-links">
+                        <a href="#about">About us</a>
+                        <a href="#gallery">Gallery</a>
+                        <a href="#coaches">Our coaches</a>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h2 class="footer-title">Get in touch</h2>
+                    <p>For coaching, lessons, and court inquiries, contact the Treapel A team.</p>
+                    <div class="footer-contact-links">
+                        <a href="tel:+201142744823">Call: 011 4274 4823</a>
+                        <a href="https://wa.me/201142744823">WhatsApp us</a>
+                    </div>
+                </div>
+            </div>
+            <section class="developer-contact" aria-labelledby="developer-title">
+                <h2 class="footer-title" id="developer-title">Website developer</h2>
+                <p>For website inquiries or collaboration, contact me directly.</p>
+                <div class="developer-links">
+                    <a href="mailto:mohabfahd015@gmail.com">Email me</a>
+                    <a href="https://wa.me/201142744823" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <!-- Replace # with your personal website or profile URL. -->
+                    <a href="#">My website</a>
+                </div>
+            </section>
+        </div>
+    </footer>
+</body>
+
+</html>
